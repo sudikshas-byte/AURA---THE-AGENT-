@@ -1,4 +1,4 @@
-# AURA (JARVIS / Muse Personal Intelligence System) — Complete Documentation
+# AURA (Always Useful, Rarely Asleep) — Complete Documentation
 
 > A zero-dependency, local-first personal AI assistant inspired by **Muse (iPhone)** and **JARVIS (Iron Man)** — combining voice interaction, spatial Bento widgets, real neural biometric Face ID, live GPU/system telemetry, day-by-day AI & world news, full 2027 planning, zero-key music playback, and pluggable LLM intelligence.
 
