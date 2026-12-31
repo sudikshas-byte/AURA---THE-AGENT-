@@ -1,6 +1,6 @@
 # AURA — Personal Intelligence System
 
-A sleek, Muse + JARVIS inspired daily-use personal AI assistant built with **zero external dependencies** on Node.js 20+.
+A sleek AI agent for daily-use personal AI assistant built with **zero external dependencies** on Node.js 20+.
 
 ## Quick Start
 
