@@ -1,0 +1,14 @@
+# Private local database (API keys, tokens, face embedding, personal data)
+data/
+*.db
+*.tmp
+
+# Environment & secrets
+.env
+.env.*
+
+# Dependencies & OS noise
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

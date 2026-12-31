@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AURA — Personal Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css?v=13" />
+</head>
+<body data-accent="cyan">
+  <!-- Cinematic Boot Preloader / Hero Splash -->
+  <div class="preloader" id="preloader" aria-hidden="false">
+    <div class="pre-aurora pre-a1"></div>
+    <div class="pre-aurora pre-a2"></div>
+    <div class="pre-grid"></div>
+    <div class="pre-content">
+      <div class="pre-reactor">
+        <div class="pre-ring r1"></div>
+        <div class="pre-ring r2"></div>
+        <div class="pre-ring r3"></div>
+        <div class="pre-core"></div>
+      </div>
+      <div class="pre-kicker">INITIALIZING</div>
+      <h1 class="pre-title" id="preTitle">AURA</h1>
+      <p class="pre-sub">Personal Intelligence System</p>
+      <div class="pre-progress-wrap">
+        <div class="pre-progress-bar" id="preProgressBar"></div>
+      </div>
+      <div class="pre-status" id="preStatus">Booting neural core...</div>
+      <div class="pre-actions">
+        <button type="button" class="pre-enter-btn" id="preEnterBtn">Enter HUD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Neural Face ID Biometric Lock Overlay (face-api.js 128-d embeddings) -->
+  <div class="face-lock" id="faceLock" aria-hidden="true">
+    <div class="pre-aurora pre-a1"></div>
+    <div class="pre-aurora pre-a2"></div>
+    <div class="pre-grid"></div>
+    <div class="face-panel">
+      <div class="pre-kicker" id="faceModeKicker">NEURAL BIOMETRIC LOCK</div>
+      <h2 class="face-title" id="faceTitle">Face ID Required</h2>
+
+      <div class="face-ring-box" id="faceRingBox">
+        <video id="faceVideo" autoplay playsinline muted></video>
+        <div class="face-scan-line"></div>
+        <div class="face-arc arc-a"></div>
+        <div class="face-arc arc-b"></div>
+      </div>
+
+      <div class="face-meter-wrap">
+        <div class="face-meter-bar" id="faceMeterBar"></div>
+      </div>
+      <div class="face-status" id="faceStatus">Initializing neural face model...</div>
+
+      <div class="face-actions" id="faceScanActions">
+        <button type="button" class="primary-btn" id="faceCaptureBtn">Scan Face</button>
+        <button type="button" class="ghost-btn" id="faceCancelBtn" style="display:none">Cancel</button>
+      </div>
+
+      <form class="face-pin-form" id="facePinForm" style="display:none">
+        <input type="password" id="facePinInput" maxlength="24" placeholder="Backup ID / PIN" autocomplete="off" />
+        <button type="button" class="ghost-btn" data-toggle-pw="facePinInput" title="Show/hide">👁</button>
+        <button type="submit" class="primary-btn">Unlock</button>
+      </form>
+
+      <button type="button" class="face-switch-link" id="facePinToggle">Use Backup PIN</button>
+    </div>
+  </div>
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+  <div class="ambient ambient-3"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Left Rail -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <div class="brand-name" id="brandName">AURA</div>
+          <div class="brand-sub">Personal AI</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="hud">
+          <span class="nav-icon">◎</span>
+          <span>HUD & Chat</span>
+        </button>
+        <button class="nav-btn" data-view="today">
+          <span class="nav-icon">◈</span>
+          <span>Today</span>
+          <span class="nav-pill" id="navOpenTasks">0</span>
+        </button>
+        <button class="nav-btn" data-view="tasks">
+          <span class="nav-icon">☐</span>
+          <span>Tasks</span>
+        </button>
+        <button class="nav-btn" data-view="vault">
+          <span class="nav-icon">✦</span>
+          <span>Memory & Notes</span>
+        </button>
+        <button class="nav-btn" data-view="pulse">
+          <span class="nav-icon">⚡</span>
+          <span>System & AI News</span>
+        </button>
+        <button class="nav-btn" data-view="calendar2027">
+          <span class="nav-icon">▣</span>
+          <span>2027 Calendar</span>
+        </button>
+        <button class="nav-btn" data-view="music">
+          <span class="nav-icon">♪</span>
+          <span>Music</span>
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-row">
+            <span class="status-dot" id="engineDot"></span>
+            <span id="engineLabel">Local Smart Mode</span>
+          </div>
+          <div class="status-time" id="sidebarClock">--:--</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="pageTitle">Command HUD</h1>
+          <p class="page-sub" id="pageSub">Listening, remembering, and running your day.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-chip" id="lockBtn" title="Lock AURA with Neural Face ID" style="display:none">
+            <span>🔒</span>
+            <span class="chip-label">Lock</span>
+          </button>
+          <button class="icon-chip" id="replayIntroBtn" title="Replay boot hero intro">
+            <span>◉</span>
+            <span class="chip-label">Intro</span>
+          </button>
+          <button class="icon-chip" id="sfxBtn" title="Toggle smooth UI sounds">
+            <span id="sfxIcon">✦</span>
+            <span class="chip-label" id="sfxLabel">SFX On</span>
+          </button>
+          <button class="icon-chip" id="handsFreeBtn" title="Toggle hands-free JARVIS conversation loop">
+            <span id="handsFreeIcon">◎</span>
+            <span class="chip-label" id="handsFreeLabel">JARVIS Loop</span>
+          </button>
+          <button class="icon-chip" id="toggleVoiceBtn" title="Toggle auto-speak">
+            <span id="voiceIcon">🔊</span>
+            <span class="chip-label" id="voiceLabel">Voice On</span>
+          </button>
+          <button class="icon-chip" id="briefQuickBtn" title="Run daily briefing">
+            <span>◈</span>
+            <span class="chip-label">Brief Me</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW: HUD & CHAT -->
+      <section class="view active" id="view-hud">
+        <div class="hud-bento">
+          <!-- Eye-Dropping Live Bento Widget Strip -->
+          <div class="widget-strip">
+            <div class="w-card">
+              <div class="w-label">
+                <span>Chrono</span>
+                <span class="w-badge" id="wDayTag">LIVE</span>
+              </div>
+              <div class="w-clock-row">
+                <div>
+                  <span class="w-clock-big" id="wClockHM">--:--</span>
+                  <span class="w-clock-sec" id="wClockS">--</span>
+                </div>
+              </div>
+              <div class="w-clock-sub" id="wDateSub">Loading date...</div>
+            </div>
+
+            <div class="w-card">
+              <div class="w-label">
+                <span>Momentum</span>
+                <span class="w-badge" id="wHighTag">0 High</span>
+              </div>
+              <div class="w-ring-row">
+                <div class="mini-ring-wrap">
+                  <svg class="mini-ring" viewBox="0 0 60 60">
+                    <circle class="r-bg" cx="30" cy="30" r="24" />
+                    <circle class="r-fg" id="wRingFg" cx="30" cy="30" r="24" />
+                  </svg>
+                  <div class="mini-ring-num" id="wRingPct">0%</div>
+                </div>
+                <div>
+                  <div class="w-stat-big" id="wOpenCount">0 Open</div>
+                  <div class="w-stat-sub" id="wDoneSub">0 completed</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-card">
+              <div class="w-label">
+                <span>Focus Timer</span>
+                <span class="w-badge" id="wTimerTag">25m</span>
+              </div>
+              <div class="w-timer-row">
+                <div class="w-timer-display" id="wTimerDisplay">25:00</div>
+              </div>
+              <div class="w-timer-btns">
+                <button class="mini-btn accent" id="wTimerStartBtn">Start</button>
+                <button class="mini-btn" id="wTimerResetBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="w-card">
+              <div class="w-label">
+                <span>Top Priority</span>
+                <span class="w-badge" id="wFocusTag">NEXT</span>
+              </div>
+              <div class="w-focus-task" id="wFocusBody">
+                <button class="check-btn" id="wFocusCheck" title="Complete task" style="display:none"></button>
+                <div>
+                  <div class="w-focus-title" id="wFocusTitle">All clear — enjoy the flow!</div>
+                  <div class="w-focus-meta" id="wFocusMeta">Zero urgent tasks</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-card">
+              <div class="w-label">
+                <span>Atmosphere</span>
+                <span class="w-badge" id="wWxBadge">LOCAL</span>
+              </div>
+              <div class="w-weather-row">
+                <div class="w-temp" id="wTemp">--°</div>
+                <div class="w-wx-icon" id="wWxIcon">✦</div>
+              </div>
+              <div class="w-wx-sub" id="wWxSub">Tap to detect weather</div>
+            </div>
+          </div>
+
+          <!-- Living Orb Hero -->
+          <div class="orb-panel">
+            <div class="orb-stage" id="orbStage" title="Tap to speak">
+              <canvas id="orbCanvas" width="320" height="320"></canvas>
+              <div class="orb-state" id="orbStateLabel">STANDBY</div>
+            </div>
+            <div class="eq-bars" id="eqBars">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="orb-greeting" id="orbGreeting">Good morning</div>
+            <div class="orb-focus" id="orbFocus">Tap the orb or type below to begin.</div>
+
+            <div class="quick-pills">
+              <button class="pill" data-prompt="Brief me">◈ Brief me</button>
+              <button class="pill" data-prompt="Show my tasks">☐ Tasks</button>
+              <button class="pill" data-prompt="What do you remember about me?">✦ Memory</button>
+              <button class="pill" data-prompt="List my projects">⌘ Projects</button>
+            </div>
+
+            <div class="telemetry-row">
+              <span class="tel-chip"><span class="tel-dot on" id="telAiDot"></span><span id="telAiLbl">AI</span></span>
+              <span class="tel-chip"><span class="tel-dot" id="telCalDot"></span>CAL</span>
+              <span class="tel-chip"><span class="tel-dot" id="telTgDot"></span>TG</span>
+              <span class="tel-chip"><span id="telMemLbl">0 MEM</span></span>
+            </div>
+          </div>
+
+          <!-- Chat Stream -->
+          <div class="chat-panel">
+            <div class="chat-header">
+              <span class="chat-title">Live Feed</span>
+              <button class="ghost-btn" id="clearChatBtn">Clear</button>
+            </div>
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <form class="composer" id="chatForm">
+              <button type="button" class="mic-btn" id="micBtn" title="Voice input">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
+              </button>
+              <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask anything, 'add task...', 'remember that...', or press Ctrl+K"
+                autocomplete="off"
+              />
+              <button type="submit" class="send-btn" id="sendBtn" title="Send">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: TODAY -->
+      <section class="view" id="view-today">
+        <div class="today-grid">
+          <div class="glass-card hero-card">
+            <div class="hero-top">
+              <div>
+                <div class="eyebrow" id="todayDateLabel">Today</div>
+                <h2 class="hero-heading" id="todayGreeting">Good morning</h2>
+                <p class="hero-summary" id="todaySummary"></p>
+              </div>
+              <div class="progress-ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 100 100">
+                  <circle class="ring-bg" cx="50" cy="50" r="42" />
+                  <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="42" />
+                </svg>
+                <div class="ring-label">
+                  <span id="ringPct">0%</span>
+                  <small>done</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="glass-card stat-card">
+              <div class="stat-val" id="statOpen">0</div>
+              <div class="stat-lbl">Open Tasks</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-val accent-text" id="statHigh">0</div>
+              <div class="stat-lbl">High Priority</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-val" id="statMemories">0</div>
+              <div class="stat-lbl">Memories</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-val" id="statNotes">0</div>
+              <div class="stat-lbl">Notes</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="glass-card">
+              <div class="card-head">
+                <h3>Priority Focus</h3>
+                <button class="ghost-btn" data-jump="tasks">Manage</button>
+              </div>
+              <div id="todayTaskList" class="mini-list"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-head">
+                <h3>Local Projects</h3>
+                <span class="subtle-tag">Coding Helper</span>
+              </div>
+              <div id="todayProjectsList" class="project-chips"></div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Google Calendar — Next 7 Days</h3>
+              <button class="ghost-btn" id="refreshCalBtn">Refresh</button>
+            </div>
+            <div id="todayCalendarList" class="mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: TASKS -->
+      <section class="view" id="view-tasks">
+        <div class="glass-card">
+          <form class="inline-form" id="taskForm">
+            <input type="text" id="taskTitleInput" placeholder="Add a new task or reminder..." required />
+            <select id="taskPriorityInput">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <input type="date" id="taskDueInput" />
+            <button type="submit" class="primary-btn">Add Task</button>
+          </form>
+
+          <div class="filter-tabs" id="taskFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="open">Open</button>
+            <button class="filter-btn" data-filter="done">Completed</button>
+            <button class="filter-btn" data-filter="high">High Priority</button>
+          </div>
+
+          <div id="tasksList" class="item-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: MEMORY & NOTES -->
+      <section class="view" id="view-vault">
+        <div class="two-col">
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Long-Term Memory</h3>
+              <span class="subtle-tag">Persistent</span>
+            </div>
+            <form class="stack-form" id="memoryForm">
+              <input type="text" id="memoryFactInput" placeholder="Remember that I..." required />
+              <div class="form-row">
+                <select id="memoryCatInput">
+                  <option value="Preferences">Preferences</option>
+                  <option value="Projects">Projects</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Work">Work</option>
+                </select>
+                <button type="submit" class="primary-btn">Save Memory</button>
+              </div>
+            </form>
+            <div id="memoriesList" class="item-list"></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Notes Vault</h3>
+              <span class="subtle-tag">Searchable</span>
+            </div>
+            <form class="stack-form" id="noteForm">
+              <input type="text" id="noteTitleInput" placeholder="Note title..." required />
+              <textarea id="noteContentInput" rows="3" placeholder="Jot down an idea, link, or plan..."></textarea>
+              <button type="submit" class="primary-btn">Save Note</button>
+            </form>
+            <div id="notesList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: SYSTEM & AI NEWS -->
+      <section class="view" id="view-pulse">
+        <div class="today-grid">
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Live System Pulse</h3>
+              <button class="ghost-btn" id="refreshSysBtn">Refresh</button>
+            </div>
+            <div class="sys-grid" id="sysStatsGrid">
+              <div class="sys-tile"><div class="sys-k">Memory Used</div><div class="sys-v" id="sysMem">--%</div><div class="sys-bar"><span id="sysMemBar"></span></div><div class="sys-s" id="sysMemSub">-- / -- GB</div></div>
+              <div class="sys-tile"><div class="sys-k">GPU Telemetry</div><div class="sys-v" id="sysGpuLoad">--%</div><div class="sys-bar"><span id="sysGpuBar"></span></div><div class="sys-s" id="sysGpuName">Detecting GPU...</div></div>
+              <div class="sys-tile"><div class="sys-k">GPU Temp &amp; VRAM</div><div class="sys-v" id="sysGpuTemp">--°C</div><div class="sys-s" id="sysGpuVram">-- / -- MiB</div></div>
+              <div class="sys-tile"><div class="sys-k">Processor</div><div class="sys-v" id="sysCores">-- Cores</div><div class="sys-s" id="sysCpuModel">Loading...</div></div>
+              <div class="sys-tile"><div class="sys-k">System Uptime</div><div class="sys-v" id="sysUptime">--</div><div class="sys-s" id="sysOs">--</div></div>
+              <div class="sys-tile"><div class="sys-k">AURA Brain</div><div class="sys-v" id="sysAuraCount">--</div><div class="sys-s" id="sysNode">--</div></div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Daily AI Technologies &amp; World News</h3>
+              <button class="ghost-btn" id="refreshNewsBtn">Refresh Feed</button>
+            </div>
+            <div class="filter-tabs" id="newsFilters">
+              <button class="filter-btn active" data-news-filter="all">All</button>
+              <button class="filter-btn" data-news-filter="ai-tech">AI Tech &amp; Tools</button>
+              <button class="filter-btn" data-news-filter="hf-paper">HF Daily Papers</button>
+              <button class="filter-btn" data-news-filter="daily-news">Daily News</button>
+            </div>
+            <div id="aiNewsList" class="news-timeline">
+              <div class="empty-state">Loading live day-by-day AI &amp; daily news...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: FULL 2027 CALENDAR -->
+      <section class="view" id="view-calendar2027">
+        <div class="cal27-layout">
+          <div class="cal27-months" id="cal27Grid"></div>
+          <aside class="glass-card cal27-side">
+            <div class="card-head">
+              <h3>2027 Planner</h3>
+              <span class="subtle-tag" id="cal27SelectedLabel">Select a date</span>
+            </div>
+            <form class="stack-form" id="cal27Form">
+              <input type="date" id="cal27DateInput" min="2027-01-01" max="2027-12-31" value="2027-01-01" required />
+              <input type="text" id="cal27TitleInput" placeholder="Event, exam, launch, birthday..." required />
+              <select id="cal27TagInput">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="AI/Study">AI / Study</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Goal">Goal</option>
+              </select>
+              <button type="submit" class="primary-btn">Pin to 2027</button>
+            </form>
+            <div class="card-head" style="margin-top:6px;margin-bottom:8px">
+              <h3 style="font-size:0.9rem">Saved Events</h3>
+              <span class="subtle-tag" id="cal27Count">0</span>
+            </div>
+            <div id="cal27EventsList" class="item-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW: MUSIC PLAYER -->
+      <section class="view" id="view-music">
+        <div class="music-layout">
+          <!-- Now Playing Theater -->
+          <div class="glass-card music-stage">
+            <div class="card-head">
+              <h3>Now Playing</h3>
+              <div style="display:flex;gap:8px;align-items:center">
+                <a class="ghost-btn" id="musicOpenExternal" href="https://music.youtube.com" target="_blank" rel="noopener" style="text-decoration:none">↗ YT Music</a>
+                <button class="ghost-btn" id="musicSaveFavBtn" title="Pin current track to Favorites">★ Pin</button>
+              </div>
+            </div>
+
+            <div class="music-player-box" id="musicPlayerBox">
+              <div class="music-empty" id="musicEmptyState">
+                <div class="music-disc">♪</div>
+                <div>Search any song below or tap a mood vibe to play!</div>
+              </div>
+              <iframe
+                id="musicIframe"
+                title="AURA Music Player"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+                style="display:none"
+              ></iframe>
+            </div>
+
+            <div class="music-now-meta">
+              <div>
+                <div class="music-now-title" id="musicNowTitle">Nothing playing</div>
+                <div class="music-now-sub" id="musicNowChannel">Zero-key YouTube player · Ready</div>
+              </div>
+              <div class="w-timer-btns">
+                <button class="mini-btn" id="musicPrevBtn" title="Previous">⏮</button>
+                <button class="mini-btn" id="musicStopBtn" title="Stop">■</button>
+                <button class="mini-btn accent" id="musicNextBtn" title="Next">⏭</button>
+              </div>
+            </div>
+
+            <form class="inline-form" id="musicSearchForm" style="margin-top:14px;margin-bottom:10px">
+              <input type="text" id="musicSearchInput" placeholder="Search any song, artist, movie, or mood (e.g. Starboy, lo-fi beats)..." required />
+              <button type="submit" class="primary-btn">Search &amp; Play</button>
+            </form>
+
+            <div class="quick-pills" style="justify-content:flex-start;margin-top:4px" id="musicMoods">
+              <button type="button" class="pill" data-music-q="lofi hip hop beats study">🎧 Lo-Fi Focus</button>
+              <button type="button" class="pill" data-music-q="iron man synthwave instrumental">⚡ Stark Vibe</button>
+              <button type="button" class="pill" data-music-q="the weeknd blinding lights">🌙 Night Drive</button>
+              <button type="button" class="pill" data-music-q="ar rahman best songs">✦ Classics</button>
+              <button type="button" class="pill" data-music-q="english top hits 2026">🔥 Top Hits</button>
+            </div>
+          </div>
+
+          <!-- Favorites Vault -->
+          <div class="glass-card music-favs">
+            <div class="card-head">
+              <h3>Pinned Favorites</h3>
+              <span class="subtle-tag" id="musicFavCount">0</span>
+            </div>
+            <div id="musicFavList" class="item-list"></div>
+          </div>
+        </div>
+
+        <!-- Search Results Grid -->
+        <div class="glass-card" style="margin-top:14px">
+          <div class="card-head">
+            <h3 id="musicResultsHeading">Search Results</h3>
+            <span class="subtle-tag" id="musicResultsCount">0 tracks</span>
+          </div>
+          <div id="musicResultsGrid" class="music-grid">
+            <div class="empty-state">Search any song above or pick a mood chip to fill your queue!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="two-col">
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Identity & AI Brain</h3>
+              <span class="subtle-tag">Saved locally</span>
+            </div>
+            <form class="stack-form" id="settingsForm">
+              <label class="field">
+                <span>Assistant Name</span>
+                <input type="text" id="setAssistantName" placeholder="AURA / JARVIS / MUSE" />
+              </label>
+              <label class="field">
+                <span>Your Name</span>
+                <input type="text" id="setUserName" placeholder="Your name" />
+              </label>
+              <label class="field">
+                <span>Accent Aura</span>
+                <select id="setThemeAccent">
+                  <option value="cyan">Arc Cyan (JARVIS)</option>
+                  <option value="violet">Iris Violet (Muse)</option>
+                  <option value="emerald">Matrix Emerald</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>AI Engine</span>
+                <select id="setProvider">
+                  <option value="local">Local Smart Mode (Zero Key)</option>
+                  <option value="gemini">Google Gemini API</option>
+                  <option value="openai">OpenAI / Compatible (Groq, OpenRouter, Ollama)</option>
+                </select>
+              </label>
+
+              <div class="provider-box" id="geminiBox">
+                <label class="field">
+                  <span>Gemini API Key</span>
+                  <input type="password" id="setGeminiKey" placeholder="AIza..." />
+                </label>
+                <label class="field">
+                  <span>Gemini Model</span>
+                  <input type="text" id="setGeminiModel" placeholder="gemini-3.5-flash-lite" />
+                </label>
+              </div>
+
+              <div class="provider-box" id="openaiBox">
+                <label class="field">
+                  <span>OpenAI-Compatible API Key</span>
+                  <input type="password" id="setOpenaiKey" placeholder="sk-..." />
+                </label>
+                <label class="field">
+                  <span>Base URL</span>
+                  <input type="text" id="setOpenaiBaseUrl" placeholder="https://api.openai.com/v1" />
+                </label>
+                <label class="field">
+                  <span>Model</span>
+                  <input type="text" id="setOpenaiModel" placeholder="gpt-4o-mini" />
+                </label>
+              </div>
+
+              <label class="toggle-row">
+                <input type="checkbox" id="setAutoSpeak" />
+                <span>Speak replies automatically (JARVIS Voice Mode)</span>
+              </label>
+
+              <label class="toggle-row">
+                <input type="checkbox" id="setHandsFree" />
+                <span>Hands-free conversation loop (listen again after speaking)</span>
+              </label>
+
+              <label class="field">
+                <span>Assistant Voice</span>
+                <select id="setVoiceName">
+                  <option value="">System Default</option>
+                </select>
+              </label>
+
+              <div class="form-row">
+                <label class="field" style="flex:1">
+                  <span>Speed: <strong id="rateVal">1.0x</strong></span>
+                  <input type="range" id="setVoiceRate" min="0.7" max="1.5" step="0.05" value="1" />
+                </label>
+                <label class="field" style="flex:1">
+                  <span>Pitch: <strong id="pitchVal">1.0</strong></span>
+                  <input type="range" id="setVoicePitch" min="0.7" max="1.4" step="0.05" value="1" />
+                </label>
+              </div>
+              <button type="button" class="ghost-btn" id="testVoiceBtn" style="align-self:flex-start">▶ Test Voice</button>
+
+              <div class="provider-box show">
+                <div class="card-head" style="margin-bottom:4px">
+                  <span style="font-size:0.86rem;font-weight:600">Neural Face ID Lock</span>
+                  <span class="badge badge-soon" id="faceStatusBadge">Not Enrolled</span>
+                </div>
+                <span class="item-sub">Real local 128-d AI face recognition (face-api.js). Runs 100% offline on your webcam — nothing leaves your PC.</span>
+                <label class="field">
+                  <span>Backup ID / PIN (4–24 letters or digits, safety fallback)</span>
+                  <div class="form-row">
+                    <input type="password" id="setFaceBackupPin" maxlength="24" placeholder="e.g. SUDI-2027 or 4821" style="flex:1" />
+                    <button type="button" class="ghost-btn" data-toggle-pw="setFaceBackupPin" title="Show/hide">👁</button>
+                    <button type="button" class="ghost-btn" id="saveFacePinBtn">Save ID</button>
+                  </div>
+                </label>
+                <div class="form-row">
+                  <button type="button" class="primary-btn" id="enrollFaceBtn">Enroll My Face</button>
+                  <button type="button" class="ghost-btn" id="disableFaceBtn" style="display:none">Disable Lock</button>
+                </div>
+              </div>
+
+              <div class="provider-box show">
+                <div class="card-head" style="margin-bottom:4px">
+                  <span style="font-size:0.86rem;font-weight:600">Google Calendar Live Sync</span>
+                  <span class="badge badge-soon" id="calStatusBadge">Not Connected</span>
+                </div>
+                <label class="field">
+                  <span>Secret iCal (.ics) Address</span>
+                  <input type="url" id="setGoogleCalUrl" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics" />
+                </label>
+                <span class="item-sub">Google Calendar → Settings → Integrate calendar → Secret address in iCal format</span>
+              </div>
+
+              <div class="provider-box show">
+                <div class="card-head" style="margin-bottom:4px">
+                  <span style="font-size:0.86rem;font-weight:600">Telegram Pocket Bot</span>
+                  <span class="badge badge-soon" id="tgStatusBadge">Off</span>
+                </div>
+                <label class="toggle-row">
+                  <input type="checkbox" id="setTgEnabled" />
+                  <span>Enable Telegram bot bridge (synced to this brain)</span>
+                </label>
+                <label class="field">
+                  <span>Bot Token (from @BotFather)</span>
+                  <input type="password" id="setTgToken" placeholder="123456:ABC-DEF..." />
+                </label>
+                <label class="field">
+                  <span>Allowed Chat ID (optional privacy lock)</span>
+                  <input type="text" id="setTgChatId" placeholder="Send /start to your bot to see your ID" />
+                </label>
+              </div>
+
+              <button type="submit" class="primary-btn">Save Settings</button>
+            </form>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-head">
+              <h3>Integrations Hub</h3>
+              <span class="subtle-tag">Roadmap</span>
+            </div>
+            <div class="integration-list">
+              <div class="integration-item">
+                <div>
+                  <div class="int-title">Web Speech Voice Engine</div>
+                  <div class="int-sub">Hands-free mic input & spoken responses</div>
+                </div>
+                <span class="badge badge-on">Active</span>
+              </div>
+              <div class="integration-item">
+                <div>
+                  <div class="int-title">Local Memory & Vault</div>
+                  <div class="int-sub">Private JSON persistence in data/db.json</div>
+                </div>
+                <span class="badge badge-on">Active</span>
+              </div>
+              <div class="integration-item">
+                <div>
+                  <div class="int-title">Live Web Search</div>
+                  <div class="int-sub">Instant lookup via DuckDuckGo API</div>
+                </div>
+                <span class="badge badge-on">Active</span>
+              </div>
+              <div class="integration-item">
+                <div>
+                  <div class="int-title">Workspace Coding Helper</div>
+                  <div class="int-sub">Reads local scratch project list</div>
+                </div>
+                <span class="badge badge-on">Active</span>
+              </div>
+              <div class="integration-item">
+                <div>
+                  <div class="int-title">Google Calendar (iCal Sync)</div>
+                  <div class="int-sub">Paste your secret .ics URL on the left for live agenda sync</div>
+                </div>
+                <span class="badge badge-on" id="intCalBadge">Ready</span>
+              </div>
+              <div class="integration-item">
+                <div>
+                  <div class="int-title">Telegram Pocket Bot</div>
+                  <div class="int-sub">Text AURA from your phone using the exact same memory & brain</div>
+                </div>
+                <span class="badge badge-on" id="intTgBadge">Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/vendor/face-api.min.js"></script>
+  <script src="/app.js?v=13"></script>
+</body>
+</html>

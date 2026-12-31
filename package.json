@@ -1,0 +1,14 @@
+{
+  "name": "aura-assistant",
+  "version": "1.0.0",
+  "description": "Muse + JARVIS inspired daily-use personal AI assistant with voice, memory, tasks, notes, briefing, and pluggable LLM brain.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
