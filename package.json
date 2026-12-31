@@ -1,7 +1,7 @@
 {
   "name": "aura-assistant",
   "version": "1.0.0",
-  "description": "Muse + JARVIS inspired daily-use personal AI assistant with voice, memory, tasks, notes, briefing, and pluggable LLM brain.",
+  "description": "A.U.R.A. (Always Up, Ready Anytime) — local-first daily-use personal AI assistant with voice, memory, tasks, notes, briefing, and pluggable LLM brain.",
   "private": true,
   "type": "module",
   "scripts": {

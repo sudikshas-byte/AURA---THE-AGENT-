@@ -23,7 +23,7 @@ if (-not $running) {
   }
 }
 
-# Prefer Edge or Chrome --app mode for a native Muse / JARVIS window
+# Prefer Edge or Chrome --app mode for a native AURA desktop window
 $browsers = @(
   "$env:ProgramFiles(x86)\Microsoft\Edge\Application\msedge.exe",
   "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",

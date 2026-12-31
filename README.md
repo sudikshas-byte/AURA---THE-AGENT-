@@ -1,6 +1,6 @@
-# AURA — Personal Intelligence System
+# A.U.R.A. — Always Up, Ready Anytime
 
-A sleek AI agent for daily-use personal AI assistant built with **zero external dependencies** on Node.js 20+.
+A sleek, local-first daily-use personal AI assistant built with **zero external dependencies** on Node.js 20+.
 
 ## Quick Start
 

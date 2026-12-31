@@ -1,6 +1,6 @@
-# AURA (Always Useful, Rarely Asleep) — Complete Documentation
+# A.U.R.A. — Always Up, Ready Anytime (Complete Documentation)
 
-> A zero-dependency, local-first personal AI assistant inspired by **Muse (iPhone)** and **JARVIS (Iron Man)** — combining voice interaction, spatial Bento widgets, real neural biometric Face ID, live GPU/system telemetry, day-by-day AI & world news, full 2027 planning, zero-key music playback, and pluggable LLM intelligence.
+> A zero-dependency, local-first personal AI assistant — combining voice interaction, spatial Bento widgets, real neural biometric Face ID, live GPU/system telemetry, day-by-day AI & world news, full 2027 planning, zero-key music playback, and pluggable LLM intelligence.
 
 ---
 
@@ -85,7 +85,7 @@ aura-assistant/
 
 1. **Cinematic Arc-Reactor Boot Preloader** — Fullscreen kinetic intro with 3 rotating rings, glowing core, live boot ticker, progress bar, and one-click `◉ Intro` replay.
 2. **Spatial Bento Command HUD** — 5 live top widgets: **Chrono Clock**, **Momentum Completion Ring**, **25:00 Focus Timer**, **Top Priority quick-check**, and **Atmosphere Weather** (Open-Meteo, GPS toggle).
-3. **Living Holographic Orb & Voice Loop** — Canvas-rendered fluid core + 36-tick telemetry ring + reactive equalizer bars. Supports **Hands-Free JARVIS Loop** (*listen → think → speak → listen again*), custom voice picker, speed, and pitch.
+3. **Living Holographic Orb & Voice Loop** — Canvas-rendered fluid core + 36-tick telemetry ring + reactive equalizer bars. Supports **Hands-Free Voice Loop** (*listen → think → speak → listen again*), custom voice picker, speed, and pitch.
 4. **Tactile Web Audio Sound Engine** — Synthesized hover ticks, tap chimes, nav glides, mic glow, send swoosh, and success chords with `SFX On/Off` toggle.
 5. **AI Brain with Confirmation-Guarded Action Tags** — Gemini (`gemini-3.5-flash-lite`) receives live OS/CPU/RAM/GPU telemetry plus your open tasks, memories, notes, and upcoming Google Calendar events (marked untrusted). Proposal tags (`[[ADD_TASK|...]]`, `[[COMPLETE_TASK|...]]`, `[[ADD_MEMORY|...]]`, `[[SAVE_NOTE|...]]`) are **never auto-executed** — they render as **`Confirm` / `✕`** buttons and only mutate `data/db.json` via `POST /api/actions/apply` when explicitly approved. Automatically falls back to **Local Smart Mode** if offline or rate-limited.
 6. **Neural Face ID Lock + Backup ID/PIN** — Offline 128-d face recognition via Euclidean distance (`< 0.50` = match), 4-sample enrollment averaging, custom 4–24 char Backup ID/PIN, and **👁 show/hide** visibility toggles.

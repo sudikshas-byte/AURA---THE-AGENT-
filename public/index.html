@@ -13,7 +13,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icon.svg" />
-  <link rel="stylesheet" href="/styles.css?v=13" />
+  <link rel="stylesheet" href="/styles.css?v=14" />
 </head>
 <body data-accent="cyan">
   <!-- Cinematic Boot Preloader / Hero Splash -->
@@ -30,7 +30,7 @@
       </div>
       <div class="pre-kicker">INITIALIZING</div>
       <h1 class="pre-title" id="preTitle">AURA</h1>
-      <p class="pre-sub">Personal Intelligence System</p>
+      <p class="pre-sub">Always Up, Ready Anytime</p>
       <div class="pre-progress-wrap">
         <div class="pre-progress-bar" id="preProgressBar"></div>
       </div>
@@ -161,9 +161,9 @@
             <span id="sfxIcon">✦</span>
             <span class="chip-label" id="sfxLabel">SFX On</span>
           </button>
-          <button class="icon-chip" id="handsFreeBtn" title="Toggle hands-free JARVIS conversation loop">
+          <button class="icon-chip" id="handsFreeBtn" title="Toggle hands-free voice conversation loop">
             <span id="handsFreeIcon">◎</span>
-            <span class="chip-label" id="handsFreeLabel">JARVIS Loop</span>
+            <span class="chip-label" id="handsFreeLabel">Voice Loop</span>
           </button>
           <button class="icon-chip" id="toggleVoiceBtn" title="Toggle auto-speak">
             <span id="voiceIcon">🔊</span>
@@ -561,7 +561,7 @@
 
             <div class="quick-pills" style="justify-content:flex-start;margin-top:4px" id="musicMoods">
               <button type="button" class="pill" data-music-q="lofi hip hop beats study">🎧 Lo-Fi Focus</button>
-              <button type="button" class="pill" data-music-q="iron man synthwave instrumental">⚡ Stark Vibe</button>
+              <button type="button" class="pill" data-music-q="cyberpunk synthwave instrumental">⚡ Synth Vibe</button>
               <button type="button" class="pill" data-music-q="the weeknd blinding lights">🌙 Night Drive</button>
               <button type="button" class="pill" data-music-q="ar rahman best songs">✦ Classics</button>
               <button type="button" class="pill" data-music-q="english top hits 2026">🔥 Top Hits</button>
@@ -601,7 +601,7 @@
             <form class="stack-form" id="settingsForm">
               <label class="field">
                 <span>Assistant Name</span>
-                <input type="text" id="setAssistantName" placeholder="AURA / JARVIS / MUSE" />
+                <input type="text" id="setAssistantName" placeholder="AURA" />
               </label>
               <label class="field">
                 <span>Your Name</span>
@@ -610,8 +610,8 @@
               <label class="field">
                 <span>Accent Aura</span>
                 <select id="setThemeAccent">
-                  <option value="cyan">Arc Cyan (JARVIS)</option>
-                  <option value="violet">Iris Violet (Muse)</option>
+                  <option value="cyan">Arc Cyan</option>
+                  <option value="violet">Iris Violet</option>
                   <option value="emerald">Matrix Emerald</option>
                 </select>
               </label>
@@ -652,7 +652,7 @@
 
               <label class="toggle-row">
                 <input type="checkbox" id="setAutoSpeak" />
-                <span>Speak replies automatically (JARVIS Voice Mode)</span>
+                <span>Speak replies automatically (Voice Mode)</span>
               </label>
 
               <label class="toggle-row">
@@ -793,6 +793,6 @@
   <div class="toast-stack" id="toastStack"></div>
 
   <script src="/vendor/face-api.min.js"></script>
-  <script src="/app.js?v=13"></script>
+  <script src="/app.js?v=14"></script>
 </body>
 </html>

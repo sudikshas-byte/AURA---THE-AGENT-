@@ -26,7 +26,7 @@ const VIEW_META = {
   settings: ["Settings & Integrations", "Tune identity, voice, AI engine, and integrations."]
 };
 
-// ===== Smooth Muse / JARVIS UI Sound Engine (Web Audio API) =====
+// ===== Smooth AURA UI Sound Engine (Web Audio API) =====
 let audioCtx = null;
 let sfxEnabled = localStorage.getItem("aura_sfx") !== "off";
 
@@ -143,7 +143,7 @@ async function api(url, opts = {}) {
   return data;
 }
 
-// ===== Living JARVIS / Muse Orb =====
+// ===== Living AURA Orb =====
 const orbCanvas = document.getElementById("orbCanvas");
 const orbCtx = orbCanvas.getContext("2d");
 let orbPhase = 0;
@@ -200,7 +200,7 @@ function drawOrb() {
   orbCtx.arc(cx, cy, 145, 0, Math.PI * 2);
   orbCtx.fill();
 
-  // Arc rings (JARVIS touch)
+  // Orbital telemetry rings
   for (let i = 0; i < 3; i++) {
     const r = 92 + i * 16 + pulse * 0.25;
     orbCtx.save();
@@ -236,7 +236,7 @@ function drawOrb() {
   }
   orbCtx.restore();
 
-  // Fluid Muse core blob
+  // Fluid core blob
   orbCtx.save();
   orbCtx.translate(cx, cy);
   orbCtx.beginPath();
@@ -404,7 +404,7 @@ function renderSettingsHeader() {
 
   const handsFree = Boolean(s.handsFree);
   const hfBtn = document.getElementById("handsFreeBtn");
-  document.getElementById("handsFreeLabel").textContent = handsFree ? "Loop ON" : "JARVIS Loop";
+  document.getElementById("handsFreeLabel").textContent = handsFree ? "Loop ON" : "Voice Loop";
   hfBtn.style.borderColor = handsFree ? "rgba(var(--accent-rgb), 0.7)" : "";
   hfBtn.style.boxShadow = handsFree ? "0 0 18px rgba(var(--accent-rgb), 0.25)" : "";
 }
@@ -1378,7 +1378,7 @@ document.getElementById("handsFreeBtn").addEventListener("click", async () => {
     });
     state.settings = data.settings;
     renderSettingsHeader();
-    toast(next ? "JARVIS hands-free loop active!" : "Hands-free loop off");
+    toast(next ? "Hands-free voice loop active!" : "Hands-free loop off");
     if (next && recognition && !state.isListening) {
       recognition.start();
     } else if (!next && state.isListening) {

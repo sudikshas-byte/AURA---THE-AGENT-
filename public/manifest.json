@@ -1,7 +1,7 @@
 {
-  "name": "AURA — Personal Intelligence",
+  "name": "A.U.R.A. — Always Up, Ready Anytime",
   "short_name": "AURA",
-  "description": "Muse + JARVIS inspired daily-use personal AI assistant.",
+  "description": "A.U.R.A. (Always Up, Ready Anytime) — local-first personal AI assistant.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#05070d",
